@@ -107,6 +107,11 @@ StyleCopReport.xml
 # Chutzpah Test files
 _Chutzpah*
 
+# Appsettings files with secrets
+appsettings.Development.json
+appsettings.Local.json
+appsettings.Secret.json
+
 # Visual C++ cache files
 ipch/
 *.aps
@@ -482,3 +487,4 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+appsettings.Development.json
