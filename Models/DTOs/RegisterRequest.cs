@@ -8,6 +8,9 @@ public class RegisterRequest
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
     public DateTime DateOfBirth { get; set; }
-    public string PhoneNumber { get; set; } = string.Empty;
     public Country Country { get; set; } = Country.Unknown;
+    public string PhoneNumber { get; set; } = string.Empty;
+    public string Address { get; set; } = string.Empty;
+    public string City { get; set; } = string.Empty;
+    public string PostalCode { get; set; } = string.Empty;
 }

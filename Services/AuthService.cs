@@ -30,11 +30,19 @@ public class AuthService : IAuthService
         var user = new User
         {
             Username = request.Username,
+            FirstName = request.FirstName,
+            LastName = request.LastName,
             Email = request.Email,
+            DateOfBirth = request.DateOfBirth,
+            PhoneNumber = request.PhoneNumber,
+            Address = request.Address,
+            City = request.City,
+            PostalCode = request.PostalCode,
+            Country = request.Country,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password)
         };
 
-        _db.Users.Add(user);
+        await _db.Users.AddAsync(user);
         await _db.SaveChangesAsync();
 
         var memberRole = await _db.Roles.FirstAsync(r => r.Name == "Member");
@@ -60,14 +68,7 @@ public class AuthService : IAuthService
             roles
         });
 
-        return new AuthResponse
-        {
-            AccessToken = accessToken,
-            RefreshToken = refreshToken,
-            Username = user.Username,
-            Email = user.Email,
-            Roles = roles
-        };
+        return MapToAuthResponse(user, accessToken, refreshToken, roles);
     }
 
     public async Task<AuthResponse> LoginAsync(LoginRequest request)
@@ -99,14 +100,7 @@ public class AuthService : IAuthService
             timestamp = DateTime.UtcNow
         });
 
-        return new AuthResponse
-        {
-            AccessToken = accessToken,
-            RefreshToken = refreshToken,
-            Username = user.Username,
-            Email = user.Email,
-            Roles = roles
-        };
+        return MapToAuthResponse(user, accessToken, refreshToken, roles);
     }
 
     public async Task<AuthResponse> RefreshTokenAsync(string refreshToken)
@@ -138,14 +132,7 @@ public class AuthService : IAuthService
         });
         await _db.SaveChangesAsync();
 
-        return new AuthResponse
-        {
-            AccessToken = newAccessToken,
-            RefreshToken = newRefreshToken,
-            Username = token.User.Username,
-            Email = token.User.Email,
-            Roles = roles
-        };
+        return MapToAuthResponse(token.User, newAccessToken, newRefreshToken, roles);
     }
 
     public async Task RevokeTokenAsync(string refreshToken)
@@ -156,5 +143,31 @@ public class AuthService : IAuthService
 
         token.IsRevoked = true;
         await _db.SaveChangesAsync();
+    }
+
+    // ─── Private Helpers ─────────────────────────────────────────────
+    private static AuthResponse MapToAuthResponse(User user, string accessToken, string refreshToken, List<string> roles)
+    {
+        return new AuthResponse
+        {
+            AccessToken = accessToken,
+            RefreshToken = refreshToken,
+            UserId = user.Id,
+            Username = user.Username,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
+            Email = user.Email,
+            Country = user.Country,
+            PhoneNumber = user.PhoneNumber,
+            Address = user.Address,
+            City = user.City,
+            PostalCode = user.PostalCode,
+            ProfilePictureUrl = user.ProfilePictureUrl,
+            Bio = user.Bio,
+            WebsiteUrl = user.WebsiteUrl,
+            LinkedInUrl = user.LinkedInUrl,
+            GitHubUrl = user.GitHubUrl,
+            Roles = roles
+        };
     }
 }
