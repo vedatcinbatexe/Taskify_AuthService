@@ -108,6 +108,7 @@ StyleCopReport.xml
 _Chutzpah*
 
 # Appsettings files with secrets
+appsettings*.json
 appsettings.Development.json
 appsettings.Local.json
 appsettings.Secret.json
